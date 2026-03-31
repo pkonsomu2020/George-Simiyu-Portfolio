@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Light mode ── */
+    --background:        0 0% 100%;
+    --foreground:        225 26% 14%;      /* #171b2e */
+
+    --card:              0 0% 100%;
+    --card-foreground:   225 26% 14%;
+
+    --popover:           0 0% 100%;
+    --popover-foreground: 225 26% 14%;
+
+    --primary:           225 26% 14%;      /* #171b2e navy */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary:         220 14% 96%;      /* light grey */
+    --secondary-foreground: 225 26% 14%;
+
+    --accent:            22 100% 46%;      /* #ea5d00 orange */
+    --accent-foreground: 0 0% 100%;
+
+    --muted:             220 14% 96%;
+    --muted-foreground:  215 16% 47%;
+
+    --destructive:       0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border:            220 13% 91%;
+    --input:             220 13% 91%;
+    --ring:              22 100% 46%;
+
+    --radius: 0.75rem;
+
+    /* Section backgrounds */
+    --section-alt:       220 14% 97%;      /* very light grey for alternating sections */
+
+    /* Shadows */
+    --shadow-card:       0 4px 24px hsl(225 26% 14% / 0.08);
+    --shadow-elegant:    0 10px 40px hsl(225 26% 14% / 0.12);
+  }
+
+  .dark {
+    /* ── Dark mode ── */
+    --background:        225 26% 9%;       /* deep navy */
+    --foreground:        210 40% 96%;      /* near white */
+
+    --card:              225 26% 13%;      /* slightly lighter navy */
+    --card-foreground:   210 40% 96%;
+
+    --popover:           225 26% 13%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary:           22 100% 46%;      /* orange becomes primary in dark */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary:         225 26% 18%;      /* dark card surface */
+    --secondary-foreground: 210 40% 96%;
+
+    --accent:            22 100% 52%;      /* slightly brighter orange */
+    --accent-foreground: 0 0% 100%;
+
+    --muted:             225 26% 18%;
+    --muted-foreground:  215 20% 65%;
+
+    --destructive:       0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border:            225 26% 20%;
+    --input:             225 26% 20%;
+    --ring:              22 100% 52%;
+
+    --section-alt:       225 26% 12%;      /* slightly lighter than bg for alternating sections */
+
+    --shadow-card:       0 4px 24px hsl(0 0% 0% / 0.3);
+    --shadow-elegant:    0 10px 40px hsl(0 0% 0% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+
+  /* Smooth theme transitions */
+  *, *::before, *::after {
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Disable transition on images/icons to avoid flicker */
+  img, svg {
+    transition: none !important;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hover-lift {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elegant);
+  }
+
+  /* Section alt background utility */
+  .bg-section-alt {
+    background-color: hsl(var(--section-alt));
+  }
+}
